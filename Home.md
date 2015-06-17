@@ -36,7 +36,11 @@ var defaultConfig = {
   "serverPort": 8080,
   "modulePath": "node_modules/product-monitor/monitoring",
   "userContentPath": "monitoring",
-  "statusCacheTimeInSeconds": 300,
+  "apiCache": {
+      debug: false,
+      enabled: true,
+      defaultDuration: 3600000 // in ms, 3600 seconds, 1 hour
+   },
   "octoCredits": {
     "accessToken": false
   },
@@ -63,11 +67,18 @@ The location of the `product-monitor` npm package. You should never need to chan
 
 The location to look at for user content, this is the base directory for the `api/` and `content/` folders, which are automatically scanned for files when the server is started up.
 
-### Status Cache Time in Seconds
-* **Warning** : will be deprecated soon
-* statusCacheTimeInSeconds - default `300`
+### API Cache Config
+* `debug` - default `false`
+* `enabled` - default `true`
+* `defaultDuration` - default `3600000 // in ms, 3600 seconds, 1 hour`
 
-The amount of time to hold status checks in memory, preventing the server from becoming too spammy to external servers. This value will be deprecated when universal caching is introduced to all `/api/` endpoints. 
+Default duration can be overridden by individual APIs by setting `instance.cacheDuration` to a string in the form `[length] [unit]`, for example "30 seconds", "10 minutes", "1 hour", "1 day", etc. 
+
+This is the universal caching for all registered `/api/` endpoints.
+The caching middleware used is:
+* https://www.npmjs.com/package/apicache
+
+The cache is an in-memory cache and will be cleared if you restart the server.
 
 ### Octo Credits
 * `octoCredits` - default `{"accessToken": false}`
