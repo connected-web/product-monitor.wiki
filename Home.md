@@ -89,3 +89,8 @@ The github oAuth access token for octo-credits to use when talking to github. Th
 * `productInformation` - default `{"title": "Product Monitor"}`
 
 The title used by the `<product-title></product-title>` component, used by the `<navigation></navigation>` component. `<product-title></product-title>` can be used anywhere in your HTML content, and will be sourced from the value set at configuration time.
+
+### Custom Values
+Use this config object to pass values directly to your custom `/api/endpointPaths` - each endpoint should be defined with an `instance.configure = function(config) { }` property - the value of `config` in this example is the same data passed into your server at start-up.
+
+Please make use of this facility to pass in secure keys or other modular data that you might need to configure reusable data endpoints. The `octoCredits` block is a good example of this.
